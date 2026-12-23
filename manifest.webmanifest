@@ -1,0 +1,21 @@
+{
+ "name": "L'Observatoire d'Adam",
+ "short_name": "Observatoire",
+ "lang": "fr",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#0a0f1f",
+ "theme_color": "#0a0f1f",
+ "icons": [
+  {
+   "src": "img/icone-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
