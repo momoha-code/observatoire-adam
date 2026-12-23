@@ -15,6 +15,8 @@
   O.eclat = (b, d) => { try { return A().Illumination(b, d); } catch (e) { return { mag: b === 'Sun' ? -26.7 : 0, phase_fraction: 1, phase_angle: 0 }; } };
   /* matrice (lignes) : équatorial J2000 → nord, est, zénith */
   O.versHorizon = (d, ob) => { const r = A().Rotation_EQJ_HOR(d, ob).rot; return [[r[0][0], r[1][0], r[2][0]], [-r[0][1], -r[1][1], -r[2][1]], [r[0][2], r[1][2], r[2][2]]]; };
+  /* J2000 → équateur et équinoxe de la date : les coordonnées qu'un almanach imprime */
+  O.versDate = d => { const r = A().Rotation_EQJ_EQD(d).rot; return [0, 1, 2].map(j => [r[0][j], r[1][j], r[2][j]]); };
   O.siderale = d => A().SiderealTime(d);
   O.dir = (ra, de) => { const a = ra * RAD, b = de * RAD; return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)]; };
   O.applique = (M, v) => [M[0][0] * v[0] + M[0][1] * v[1] + M[0][2] * v[2], M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2], M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]];

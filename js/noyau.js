@@ -34,9 +34,9 @@ O.date = (d, o, f) => d.toLocaleDateString('fr-FR', Object.assign({ day: 'numeri
 
 /* ---------- formules : un petit sous-ensemble de TeX vers MathML ---------- */
 {
-  const G = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', eta: 'η', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', kappa: 'κ', Delta: 'Δ', Omega: 'Ω', Sigma: 'Σ', Phi: 'Φ', Lambda: 'Λ', Theta: 'Θ', infty: '∞', partial: '∂', nabla: '∇', ell: 'ℓ', odot: '☉', oplus: '⊕' };
-  const OP = { cdot: '·', times: '×', approx: '≈', le: '≤', ge: '≥', ne: '≠', to: '→', in: '∈', propto: '∝', pm: '±', Rightarrow: '⇒', leftarrow: '←', ldots: '…', cdots: '⋯', sim: '∼', ll: '≪', gg: '≫', circ: '∘', mid: '|', gets: '←', perp: '⟂' };
-  const F = 'sin cos tan arccos arcsin arctan log ln exp max min softmax ReLU erreur perte'.split(' ');
+  const G = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', eta: 'η', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', kappa: 'κ', Delta: 'Δ', Omega: 'Ω', Sigma: 'Σ', Phi: 'Φ', Lambda: 'Λ', Theta: 'Θ', infty: '∞', partial: '∂', nabla: '∇', ell: 'ℓ', odot: '☉', oplus: '⊕' };
+  const OP = { cdot: '·', times: '×', div: '÷', approx: '≈', le: '≤', ge: '≥', ne: '≠', to: '→', in: '∈', propto: '∝', pm: '±', Rightarrow: '⇒', leftarrow: '←', ldots: '…', cdots: '⋯', sim: '∼', ll: '≪', gg: '≫', circ: '∘', mid: '|', gets: '←', perp: '⟂' };
+  const F = 'sin cos tan arccos arcsin arctan sinh cosh tanh log ln exp max min softmax ReLU erreur perte'.split(' ');
   O.tex = (s, bloc) => {
     const J = s.match(/\\[a-zA-Z]+|\\[\\,;!{}%&| ]|\d+(?:[.,]\d+)*|[^\s]/g) || []; let i = 0;
     const arg = () => { if (J[i] === '{') { i++; const r = suite('}'); i++; return '<mrow>' + r + '</mrow>'; } return atome(); };
@@ -69,7 +69,7 @@ O.date = (d, o, f) => d.toLocaleDateString('fr-FR', Object.assign({ day: 'numeri
     const suite = fin => {
       let r = '';
       while (i < J.length && J[i] !== fin) {
-        let a = atome(), b = '', h = '';
+        let a = atome(), b = '', h = ''; if (/^<mi mathvariant="normal">[a-zA-Z]{2,}<\/mi><mspace/.test(a) && r && !/<\/mo>$/.test(r)) r += '<mspace width=".17em"/>';
         while (J[i] === '_' || J[i] === '^') { const k = J[i++]; if (k === '_') b = arg(); else h = arg(); }
         const g = a.includes('data-gros') && bloc;
         if (b && h) a = g ? '<munderover>' + a + b + h + '</munderover>' : '<msubsup><mrow>' + a + '</mrow>' + b + h + '</msubsup>'; else if (b) a = g ? '<munder>' + a + b + '</munder>' : '<msub><mrow>' + a + '</mrow>' + b + '</msub>'; else if (h) a = '<msup><mrow>' + a + '</mrow>' + h + '</msup>';

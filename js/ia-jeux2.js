@@ -41,7 +41,7 @@ O.WEB = [
   ['Recette du pain sans pétrissage', "Mélanger 400 g de farine, 300 g d'eau, 8 g de sel et une pincée de levure. Laisser reposer douze heures. Cuire dans une cocotte."],
   ['Voyager 1, position actuelle', "Lancée le 5 septembre 1977, Voyager 1 est l'objet humain le plus lointain. Elle file à environ 17 km/s."]];
 {
-  const FICH = () => [['aurore-islande.jpg', 'nette'], ['bebe-premier-jour.jpg', 'floue'], ['essai-telescope-1.jpg', 'floue'], ['essai-telescope-2.jpg', 'floue'], ['lune-croissant.jpg', 'nette'], ['mamie-anniversaire.jpg', 'nette']];
+  const FICH = () => [['aurore-islande.jpg', 'nette'], ['bebe-premier-jour.jpg', 'floue'], ['essai-telescope-1.jpg', 'floue'], ['essai-telescope-2.jpg', 'floue'], ['lune-croissant.jpg', 'nette'], ['mamie-jardin.jpg', 'nette']];
   /* calculette sûre : nombres, + − × ÷ ( ) et rien d'autre */
   O.calcule = t => { const J = (t.replace(/(\d)[\s\u202f\u00a0](?=\d)/g, '$1').replace(/,/g, '.').replace(/[×x]/g, '*').replace(/[÷:]/g, '/').replace(/−/g, '-').match(/\d+\.?\d*(?:e-?\d+)?|[-+*/()]|\S/gi) || []); let i = 0; const f = () => { if (J[i] === '-') { i++; return -f(); } if (J[i] === '(') { i++; const v = s(); if (J[i++] !== ')') throw 0; return v; } const v = +J[i++]; if (isNaN(v)) throw 0; return v; }, p = () => { let v = f(); while (J[i] === '*' || J[i] === '/') v = J[i++] === '*' ? v * f() : v / f(); return v; }, s = () => { let v = p(); while (J[i] === '+' || J[i] === '-') v = J[i++] === '+' ? v + p() : v - p(); return v; }; try { const v = s(); return i === J.length && isFinite(v) ? v : null; } catch (e) { return null; } };
   O.vues.agent = async V => {

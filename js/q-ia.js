@@ -169,7 +169,7 @@ O.banque('math', [
   [2, "Que vaut le logarithme décimal de 1 000 000 ?", 6, "", "Il compte les zéros. Les magnitudes des étoiles, les décibels et les séismes s'en servent.", 0],
   [3, "Combien de personnes faut-il réunir pour avoir plus d'une chance sur deux que deux d'entre elles soient nées le même jour de l'année ?", 23, "personnes", "Avec 23 personnes, on peut former 253 paires. C'est le nombre de paires qui compte.", 0],
   [3, "$f(x) = 3x^2 + 2x$. Que vaut la dérivée en $x$ = 1 ?", 8, "", "$f'(x) = 6x + 2$.", 0],
-  [3, "Une image de 1 000 pixels est agrandie de 10 %, cinq fois de suite. Largeur finale ?", 1000 * 1.1 ** 5, "pixels", "1 611, et non 1 500 : les pourcentages se multiplient.", .01],
+  [3, "Une image de 1 000 pixels est agrandie de 10 %, cinq fois de suite. Largeur finale ?", 1000 * 1.1 ** 5, "pixels", "1 611, et non 1 500 : on multiplie par 1,10 à chaque étape, on n'additionne pas les pourcentages.", .01],
   [3, "On multiplie une matrice 2 × 3 par une matrice 3 × 5. Combien de nombres contient le résultat ?", 10, "", "Les deux 3 du milieu doivent être égaux, puis ils disparaissent : il reste 2 × 5.", 0],
   [4, "Trois portes, un télescope derrière l'une d'elles. Tu en choisis une. L'animateur, qui sait tout, ouvre une porte vide et te propose de changer. Probabilité de gagner si tu changes, en % ?", 200 / 3, "%", "Ton premier choix n'est bon qu'une fois sur trois. Changer gagne donc les deux autres fois. C'est le problème de Monty Hall.", .02],
   [4, "$2^x$ = 1 000. Que vaut $x$ ?", Math.log2(1000), "", "$\\frac{\\ln 1000}{\\ln 2}$ = 9,97. Dix doublements font un peu plus de mille : un repère à garder toute la vie.", .01],
@@ -177,7 +177,7 @@ O.banque('math', [
   [4, "Des mesures suivent une courbe en cloche. Quelle part tombe à moins de 2 écarts-types de la moyenne ?", ["Environ 95 %", "Environ 68 %", "Environ 50 %", "Environ 99,9 %"], "68 % à un écart-type, 95 % à deux, 99,7 % à trois. En physique des particules, on n'annonce une découverte qu'à cinq."],
   [5, "Méthode de Héron pour $\\sqrt{2}$ : $x \\leftarrow \\frac{1}{2}(x + \\frac{2}{x})$. En partant de 1, que vaut $x$ après deux étapes ?", 17 / 12, "", "1,5, puis 1,4167. Le nombre de décimales justes double presque à chaque étape.", .001],
   [5, "Sur une grille, tu vas du coin en bas à gauche au coin en haut à droite : 5 pas à droite, 5 pas vers le haut, dans l'ordre que tu veux. Combien de chemins ?", 252, "", "Il faut choisir les 5 pas « à droite » parmi 10 : $\\frac{10!}{5! \\, 5!}$.", 0],
-  [5, "Une station spatiale tourne d'un angle $\\theta$, puis d'un angle $\\phi$. On multiplie les deux matrices de rotation. Quelle est la rotation obtenue ?", ["D'angle $\\theta + \\phi$", "D'angle $\\theta \\times \\phi$", "D'angle $\\theta - \\phi$", "Ce n'est plus une rotation"], "Les formules de $\\cos(a+b)$ et de $\\sin(a+b)$ sortent toutes seules de ce produit. Essaie."],
+  [5, "Une station spatiale tourne d'un angle $\\theta$, puis d'un angle $\\phi$ autour du même axe. On multiplie les deux matrices de rotation. Quelle est la rotation obtenue ?", ["D'angle $\\theta + \\phi$", "D'angle $\\theta \\times \\phi$", "D'angle $\\theta - \\phi$", "Ce n'est plus une rotation"], "Les formules de $\\cos(a+b)$ et de $\\sin(a+b)$ sortent toutes seules de ce produit. Essaie."],
   [5, "En quel point $x$ > 0 la courbe en cloche $e^{-x^2}$ descend-elle le plus vite ?", Math.SQRT1_2, "", "Là où la dérivée seconde $(4x^2 - 2) \\, e^{-x^2}$ s'annule : $x = \\frac{1}{\\sqrt{2}}$ = 0,707.", .02]
 ]);
 

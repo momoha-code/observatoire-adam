@@ -39,7 +39,7 @@
   a('ia', 'jeu', 'mot-cache', 60, 'Le mot caché', 'Chaque essai te dit si tu brûles, mesuré dans l’espace des sens.');
   a('ia', 'jeu', 'duel', 60, 'Bats MiniVerne', 'Devine le mot suivant dans Jules Verne. La machine joue la même partie.');
   a('ia', 'jeu', 'rover', 60, 'Le rover qui apprend', 'Dessine un terrain martien, règle la récompense, regarde-le trouver son chemin.');
-  a('ia', 'jeu', 'arbre', 60, 'L’arbre de décision', 'Trie de vraies étoiles avec trois questions seulement. L’algorithme fait-il mieux ?');
+  a('ia', 'jeu', 'arbre', 60, 'L’arbre de décision', 'Trie 300 étoiles avec trois questions seulement. L’algorithme fait-il mieux ?');
   a('ia', 'jeu', 'mensonge', 60, 'Attrape l’erreur', 'Des réponses d’IA bien écrites, et fausses par endroits. Trouve où.');
   a('ia', 'jeu', 'agent', 80, 'Tu es l’agent', 'Cinq missions, quatre outils, un budget de tokens. Et des pièges.');
   a('ia', 'jeu', 'annotateur', 40, 'Tu dresses une IA', 'Choisis la meilleure réponse vingt fois. Puis découvre ce que tu lui as vraiment appris.');

@@ -15,7 +15,7 @@ minutes = distance / vitesse / 60
 print(minutes)
 `, e: [['minutes', '8.3168', .001]] },
   { t: 'Une fonction', ph: 10, l: `<p>Une <strong>fonction</strong> est une petite machine : elle reçoit des valeurs, elle rend un résultat avec <code>return</code>.</p><pre>def double(x):
-    return 2 * x</pre><p>Les étoiles se mesurent en kelvins. Écris <code>celsius(k)</code>, qui convertit : on enlève 273.15. En Python, la virgule des nombres est un point.</p>`, c: `def celsius(k):
+    return 2 * x</pre><p>La température d'une étoile se donne en kelvins. Écris <code>celsius(k)</code>, qui convertit : on enlève 273.15. En Python, la virgule des nombres est un point.</p>`, c: `def celsius(k):
     return 0
 
 print(celsius(5772))   # la surface du Soleil
@@ -83,7 +83,7 @@ print(indice_plus_brillante([1.25, 0.03, 0.77, -0.05]))
 
 print(indice_plus_brillante([1.25, 0.03, 0.77, -0.05]))
 `, e: [['indice_plus_brillante([1.25, 0.03, 0.77, -0.05])', '3'], ['indice_plus_brillante([-1.46, 2, 3])', '0'], ['indice_plus_brillante([5, 4, 3, 4])', '2']] },
-  { t: 'Compter les lettres', ph: 10, l: `<p>Un <strong>dictionnaire</strong> associe une clé à une valeur : <code>d = {'a': 3}</code>. <code>d['b'] = 1</code> ajoute une clé, <code>'a' in d</code> dit si elle existe.</p><p>Écris <code>compte(texte)</code>, qui rend un dictionnaire : pour chaque signe, combien de fois il apparaît. C'est la première étape de presque tout ce qu'une IA fait avec du texte.</p>`, c: `def compte(texte):
+  { t: 'Compter les lettres', ph: 10, l: `<p>Un <strong>dictionnaire</strong> associe une clé à une valeur : <code>d = {'a': 3}</code>. <code>d['b'] = 1</code> ajoute une clé, <code>'a' in d</code> dit si elle existe.</p><p>Écris <code>compte(texte)</code>, qui rend un dictionnaire : pour chaque signe, combien de fois il apparaît. C'est en comptant ainsi des paires de signes qu'on fabrique les tokens d'un modèle de langage.</p>`, c: `def compte(texte):
     d = {}
     for c in texte:
         d[c] = 1   # presque, mais il oublie de compter
@@ -99,7 +99,7 @@ print(compte('abracadabra'))
 print(compte('abracadabra'))
 `, e: [["compte('abracadabra')", "{'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1}"], ["compte('')", '{}'], ["compte('zzz')", "{'z': 3}"]] },
   /* ---------- 2. Le ciel ---------- */
-  { t: 'Mesurer avec la parallaxe', ph: 15, l: `<p>Quand la Terre tourne autour du Soleil, une étoile proche semble bouger un peu devant les autres. Cet angle <em>p</em>, en secondes d'arc, donne sa distance : <code>3.2616 / p</code> années-lumière.</p><p>Écris <code>distances(P)</code>, qui reçoit une <strong>liste</strong> de parallaxes et rend la liste des distances. Une parallaxe nulle ou négative est une erreur de mesure : ignore-la.</p>`, c: `def distances(P):
+  { t: 'Mesurer avec la parallaxe', ph: 15, l: `<p>Quand la Terre tourne autour du Soleil, une étoile proche semble se balancer un peu devant les autres. La moitié de ce balancement est sa parallaxe <em>p</em>, en secondes d'arc. Elle donne sa distance : <code>3.2616 / p</code> années-lumière.</p><p>Écris <code>distances(P)</code>, qui reçoit une <strong>liste</strong> de parallaxes et rend la liste des distances. Une parallaxe nulle ou négative est une erreur de mesure : ignore-la.</p>`, c: `def distances(P):
     D = []
     for p in P:
         D.append(p)
@@ -116,7 +116,7 @@ print(distances([0.7685, 0.3792, 0.1302]))
 
 print(distances([0.7685, 0.3792, 0.1302]))
 `, e: [['distances([0.7685, 0.3792, 0.1302])', '[4.24411, 8.60127, 25.05069]', 1e-4], ['distances([1, 0, -0.2, 2])', '[3.2616, 1.6308]', 1e-6], ['distances([])', '[]']] },
-  { t: 'La troisième loi de Kepler', ph: 15, l: `<p>Autour d'une étoile de masse <em>M</em> (en Soleils), à la distance <em>a</em> (en ua), une planète met <code>racine(a³ / M)</code> années. En Python, la puissance s'écrit <code>**</code> et la racine carrée <code>** 0.5</code>.</p><p>Écris <code>periode(a, M=1)</code>. Le <code>=1</code> donne une valeur par défaut : <code>periode(4)</code> marche aussi.</p>`, c: `def periode(a, M=1):
+  { t: 'La troisième loi de Kepler', ph: 15, l: `<p>Autour d'une étoile de masse <em>M</em> (en Soleils), sur une orbite de demi-grand axe <em>a</em> (en ua), une planète met <code>racine(a³ / M)</code> années. En Python, la puissance s'écrit <code>**</code> et la racine carrée <code>** 0.5</code>.</p><p>Écris <code>periode(a, M=1)</code>. Le <code>=1</code> donne une valeur par défaut : <code>periode(4)</code> marche aussi.</p>`, c: `def periode(a, M=1):
     return a
 
 print(periode(5.2034))        # Jupiter
@@ -127,7 +127,7 @@ print(periode(1035, 4.3e6))   # l'étoile S2, autour du trou noir central
 print(periode(5.2034))
 print(periode(1035, 4.3e6))
 `, e: [['periode(1)', '1', 1e-9], ['periode(5.2034)', '11.8693', 1e-3], ['periode(1035, 4.3e6)', '16.0574', 1e-3], ['periode(4, 4)', '4', 1e-9]] },
-  { t: 'Des magnitudes aux éclats', ph: 15, l: `<p>Cinq magnitudes d'écart, c'est exactement cent fois plus de lumière. Une étoile de magnitude <em>m1</em> est donc <code>10 ** (0.4 * (m2 - m1))</code> fois plus éclatante qu'une étoile de magnitude <em>m2</em>.</p><p>Écris <code>rapport(m1, m2)</code>, puis <code>somme(m1, m2)</code> : la magnitude de deux étoiles si serrées que l'œil n'en voit qu'une. Le logarithme s'importe : <code>from math import log10</code>.</p>`, c: `from math import log10
+  { t: 'Des magnitudes aux éclats', ph: 15, l: `<p>Cinq magnitudes d'écart, c'est exactement cent fois plus de lumière. Une étoile de magnitude <em>m1</em> est donc <code>10 ** (0.4 * (m2 - m1))</code> fois plus éclatante qu'une étoile de magnitude <em>m2</em>.</p><p>Écris <code>rapport(m1, m2)</code>, puis <code>somme(m1, m2)</code> : la magnitude de deux étoiles si serrées que l'œil n'en voit qu'une. Le logarithme décimal s'importe : <code>from math import log10</code>.</p>`, c: `from math import log10
 
 def rapport(m1, m2):
     return 1
@@ -246,7 +246,7 @@ print(H, 'km/s par mégaparsec')
 points(d, v)
 courbe([0, 220], [0, 220 * H])
 `, e: [['hubble([1, 2, 3], [2, 4, 6])', '2', 1e-9], ['hubble([16.5, 58, 99, 150, 210], [1160, 4100, 6925, 10700, 14600])', '70.136', .001]] },
-  { t: 'Apprendre une droite', ph: 20, l: `<p>Cette fois, la machine cherche seule <code>a</code> et <code>b</code> pour que <code>a*x + b</code> colle aux points. L'erreur sur un point est <code>e = a*x + b - y</code>. Les pentes de l'erreur moyenne sont :</p><p><strong>ga = moyenne de 2·e·x</strong> et <strong>gb = moyenne de 2·e</strong>.</p><p>Écris <code>ajuste(X, Y, lr, n)</code> : pars de <code>a = b = 0</code>, fais <code>n</code> pas, rends <code>(a, b)</code>.</p>`, c: `def ajuste(X, Y, lr, n):
+  { t: 'Apprendre une droite', ph: 20, l: `<p>Cette fois, la machine cherche seule <code>a</code> et <code>b</code> pour que <code>a*x + b</code> colle aux points. L'erreur sur un point est <code>e = a*x + b - y</code>. On veut la moyenne des <code>e²</code> la plus petite possible. Ses deux pentes sont :</p><p><strong>ga = moyenne de 2·e·x</strong> et <strong>gb = moyenne de 2·e</strong>.</p><p>Écris <code>ajuste(X, Y, lr, n)</code> : pars de <code>a = b = 0</code>, fais <code>n</code> pas, rends <code>(a, b)</code>.</p>`, c: `def ajuste(X, Y, lr, n):
     a = 0
     b = 0
     for k in range(n):
@@ -327,7 +327,7 @@ for x in X:
     # compte les étiquettes des k premiers
     return L[0][1]
 
-# couleur et luminosité de quelques étoiles
+# couleur et magnitude absolue de quelques étoiles
 X = [[0.0, 1], [0.1, 2], [0.2, 2], [1.2, 0], [1.4, -1], [1.5, 0]]
 Y = ['blanche', 'blanche', 'blanche', 'géante', 'géante', 'géante']
 print(knn(X, Y, [1.1, 0.5], 3))
@@ -346,7 +346,7 @@ X = [[0.0, 1], [0.1, 2], [0.2, 2], [1.2, 0], [1.4, -1], [1.5, 0]]
 Y = ['blanche', 'blanche', 'blanche', 'géante', 'géante', 'géante']
 print(knn(X, Y, [1.1, 0.5], 3))
 `, e: [["knn([[0,0],[1,0],[5,5],[6,5],[5,6]], ['a','a','b','b','b'], [0.4,0.1], 1)", "'a'"], ["knn([[0,0],[1,0],[5,5],[6,5],[5,6]], ['a','a','b','b','b'], [4.8,5], 3)", "'b'"], ["knn([[0,0],[1,0],[0.9,1],[1.2,1],[9,9]], ['a','b','b','b','a'], [0.1,0], 4)", "'b'", 0, 'le vote l’emporte sur le plus proche']] },
-  { t: 'Des scores aux probabilités', ph: 20, l: `<p>La dernière couche d'un réseau donne des scores quelconques. <strong>Softmax</strong> les change en probabilités : on prend l'exponentielle de chacun, puis on divise par la somme.</p><p>Écris <code>softmax(z)</code>, puis <code>perte(z, bon)</code> : moins le logarithme de la probabilité donnée à la bonne réponse. Attention, <code>exp(1000)</code> déborde : soustrais d'abord le plus grand score, le résultat ne change pas.</p>`, c: `from math import exp, log
+  { t: 'Des scores aux probabilités', ph: 20, l: `<p>La dernière couche d'un réseau donne des scores quelconques. <strong>Softmax</strong> les change en probabilités : on prend l'exponentielle de chacun, puis on divise par la somme.</p><p>Écris <code>softmax(z)</code>, puis <code>perte(z, bon)</code> : moins le logarithme de la probabilité donnée à la bonne réponse, celle de rang <code>bon</code> dans la liste (on compte à partir de 0). Attention, <code>exp(1000)</code> déborde : soustrais d'abord le plus grand score, le résultat ne change pas.</p>`, c: `from math import exp, log
 
 def softmax(z):
     return z
@@ -495,7 +495,7 @@ for k in range(4):
     T = fusionne(T, p)
     print(p, T)
 `, e: [["paire_frequente(list('xyxyxyz'))", "('x', 'y')"], ["fusionne(list('xyxyxz'), ('x', 'y'))", "['xy', 'xy', 'x', 'z']"], ["fusionne(list('aaaa'), ('a', 'a'))", "['aa', 'aa']", 0, 'il avance bien de deux'], ["fusionne(['ab', 'c'], ('ab', 'c'))", "['abc']"]] },
-  { t: 'Ton premier modèle de langage', ph: 20, l: `<p>Le plus petit modèle de langage du monde : pour chaque mot, il retient les mots qui l'ont suivi et combien de fois. Puis il prédit le plus fréquent. MiniVerne fait la même chose, avec un contexte de 128 tokens au lieu d'un seul mot.</p><p>Écris <code>apprend(texte)</code>, qui rend un dictionnaire de dictionnaires, et <code>suivant(M, mot)</code>, qui rend le mot le plus probable, ou <code>None</code> si le mot est inconnu.</p>`, c: `def apprend(texte):
+  { t: 'Ton premier modèle de langage', ph: 20, l: `<p>Le plus petit modèle de langage du monde : pour chaque mot, il retient les mots qui l'ont suivi et combien de fois. Puis il prédit le plus fréquent. MiniVerne a le même but, avec un contexte de 128 tokens au lieu d'un seul mot. Mais il ne compte plus : un réseau de neurones calcule les probabilités.</p><p>Écris <code>apprend(texte)</code>, qui rend un dictionnaire de dictionnaires, et <code>suivant(M, mot)</code>, qui rend le mot le plus probable, ou <code>None</code> si le mot est inconnu.</p>`, c: `def apprend(texte):
     M = {}
     L = texte.split()
     for a, b in zip(L, L[1:]):
@@ -643,7 +643,7 @@ for k in range(5):
     print(C)
     C = un_tour(P, C)
 `, e: [['un_tour([1, 2, 9, 11], [0, 10])', '[1.5, 10]', 1e-9], ['un_tour([1, 2, 3], [2, 50])', '[2, 50]', 1e-9, 'le centre seul ne bouge pas'], ['un_tour([0, 4, 5, 9], [4, 5])', '[2, 7]', 1e-9]] },
-  { t: 'La meilleure question', ph: 20, l: `<p>Un arbre de décision cherche la coupe qui rend les deux côtés les plus purs. L'impureté de <strong>Gini</strong> d'un groupe est <code>1 - somme des p²</code>, où p est la part de chaque étiquette. 0 veut dire : tous pareils.</p><p>Écris <code>gini(E)</code>, puis <code>meilleure_coupe(X, E)</code> : essaie chaque valeur de <code>X</code> comme seuil (à gauche si <code>x < seuil</code>) et rends le seuil dont la moyenne des impuretés, pondérée par la taille des groupes, est la plus petite.</p>`, c: `def gini(E):
+  { t: 'La meilleure question', ph: 20, l: `<p>Un arbre de décision cherche la coupe qui rend les deux côtés les plus purs. L'impureté de <strong>Gini</strong> d'un groupe est <code>1 - somme des p²</code>, où p est la part de chaque étiquette. 0 veut dire : tous pareils.</p><p>Écris <code>gini(E)</code>, puis <code>meilleure_coupe(X, E)</code> : essaie chaque valeur de <code>X</code> comme seuil (à gauche si <code>x &lt; seuil</code>) et rends le seuil dont la moyenne des impuretés, pondérée par la taille des groupes, est la plus petite.</p>`, c: `def gini(E):
     if len(E) == 0:
         return 0
     return 1
@@ -714,7 +714,7 @@ seed(1)
 for n in [100, 1000, 10000]:
     print(n, pi_hasard(n))
 `, e: [['abs(pi_hasard(20000) - 3.14159) < 0.08', 'True', 0, 'proche de π avec 20 000 grains'], ['0 <= pi_hasard(10) <= 4', 'True'], ['pi_hasard(500) != pi_hasard(501)', 'True', 0, 'il tire vraiment au hasard']] },
-  { t: 'Juger un détecteur', ph: 20, l: `<p>Un détecteur d'exoplanètes répond toujours « rien ». Il a raison 99 fois sur 100, et il est inutile. Il faut deux mesures. <strong>Précision</strong> : parmi ses alertes, combien sont vraies ? <strong>Rappel</strong> : parmi les vraies planètes, combien a-t-il trouvées ?</p><p>Écris <code>juge(vrai, dit)</code>, avec deux listes de 0 et de 1, qui rend <code>(precision, rappel)</code>. Si on doit diviser par zéro, rends 0.</p>`, c: `def juge(vrai, dit):
+  { t: 'Juger un détecteur', ph: 20, l: `<p>Un détecteur d'exoplanètes répond toujours « rien ». Il a raison 99 fois sur 100, et il est inutile. Il faut deux mesures. <strong>Précision</strong> : quelle part de ses alertes est vraie ? <strong>Rappel</strong> : quelle part des vraies planètes a-t-il trouvée ? Deux nombres entre 0 et 1.</p><p>Écris <code>juge(vrai, dit)</code>, avec deux listes de 0 et de 1, qui rend <code>(precision, rappel)</code>. Si on doit diviser par zéro, rends 0.</p>`, c: `def juge(vrai, dit):
     vp = 0   # vraies alertes : vrai = 1 et dit = 1
     fp = 0   # fausses alertes
     fn = 0   # planètes manquées

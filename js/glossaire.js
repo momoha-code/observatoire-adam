@@ -4,7 +4,7 @@ O.GLOSSAIRE = `
 Année-lumière|c|Distance parcourue par la lumière en un an : 9 460 milliards de kilomètres. C'est une distance, pas une durée.|planetarium
 Unité astronomique (UA)|c|Distance moyenne de la Terre au Soleil : 149,6 millions de kilomètres.|systeme
 Parsec|c|Distance à laquelle le rayon de l'orbite terrestre paraît sous un angle d'une seconde d'arc : 3,26 années-lumière.|ia-1
-Parallaxe|c|Petit déplacement apparent d'une étoile proche quand la Terre change de côté du Soleil. Elle donne sa distance : d (en parsecs) = 1 / parallaxe (en secondes d'arc).|q-etoile
+Parallaxe|c|Une étoile proche semble se balancer quand la Terre change de côté du Soleil. La parallaxe est la moitié de ce balancement. Distance (en parsecs) = 1 / parallaxe (en secondes d'arc).|q-etoile
 Seconde d'arc|c|Un degré partagé en 3 600. L'épaisseur d'un cheveu vue à une vingtaine de mètres.|planetarium
 Magnitude|c|Mesure de l'éclat, à l'envers : plus elle est petite, plus l'astre brille. Cinq magnitudes d'écart, c'est un rapport de cent.|accueil
 Magnitude absolue|c|Magnitude qu'aurait l'étoile si on la plaçait à 10 parsecs. Elle permet de comparer les étoiles à égalité.|hr
@@ -17,7 +17,7 @@ Ascension droite et déclinaison|c|La longitude et la latitude des étoiles. Ell
 Écliptique|c|Le chemin apparent du Soleil devant les étoiles en un an. Les planètes ne s'en éloignent jamais beaucoup.|zodiaque
 Équinoxe|c|Instant où le Soleil traverse l'équateur céleste : le jour et la nuit durent à peu près douze heures partout.|zodiaque
 Précession des équinoxes|c|Lente rotation de l'axe de la Terre, comme une toupie : un tour en 26 000 ans environ.|zodiaque
-Méridien|c|Ligne nord-sud passant par le zénith. Un astre y est au plus haut.|naufrage
+Méridien|c|Ligne nord-sud qui passe par le zénith. Un astre y atteint sa hauteur maximale ; de l'autre côté du pôle, sa hauteur minimale.|naufrage
 Jour sidéral|c|Durée d'un tour de la Terre par rapport aux étoiles : 23 h 56 min 4 s.|astrolabe
 Constellation|c|Une des 88 régions officielles du ciel. Ses étoiles ont l'air voisines, mais sont souvent à des distances très différentes.|chasse
 Amas ouvert|c|Quelques centaines ou milliers d'étoiles jeunes nées ensemble, comme les Pléiades.|hr
@@ -50,7 +50,7 @@ Lois de Kepler|c|Ellipses, aires égales, et a³ = T² pour les objets en orbite
 Excentricité|c|Mesure de l'aplatissement d'une orbite : 0 pour un cercle, presque 1 pour une ellipse très allongée.|systeme
 Périhélie et aphélie|c|Points de l'orbite le plus proche et le plus lointain du Soleil. La Terre est au périhélie début janvier.|systeme
 Vitesse de libération|c|Vitesse minimale pour s'échapper d'un astre sans moteur : 11,2 km/s depuis la Terre.|fronde
-Assistance gravitationnelle|c|Une sonde frôle une planète et lui emprunte un peu de vitesse. Voyager 2 l'a fait quatre fois.|fronde
+Assistance gravitationnelle|c|Frôler une planète pour changer de vitesse ou de direction sans dépenser de carburant. Voyager 2 l'a fait quatre fois.|fronde
 Delta-v|c|Le budget de vitesse d'une fusée : tout ce que ses moteurs peuvent ajouter ou retirer.|alunissage
 Force de marée|c|Différence d'attraction entre deux côtés d'un même corps. Elle varie comme l'inverse du cube de la distance.|zodiaque
 Galaxie|c|Des centaines de millions à des milliers de milliards d'étoiles tenues ensemble par la gravité. La nôtre en compte de 100 à 400 milliards.|galaxies
@@ -92,6 +92,8 @@ Affinage (fine-tuning)|i|Deuxième entraînement, plus court, sur des exemples c
 RLHF|i|Apprentissage par renforcement à partir de retours humains : des personnes comparent des réponses, et le modèle apprend leurs préférences.|ia-13
 Loi d'échelle|i|Régularité observée : la perte baisse de façon prévisible quand on augmente la taille, les données et le calcul.|ia-13
 Apprentissage par renforcement|i|Apprendre par essais et récompenses, sans corrigé.|ia-14
+Q-learning|i|Apprendre combien vaut chaque action dans chaque situation, en supposant qu'on jouera ensuite au mieux.|rover
+SARSA|i|Cousin prudent du Q-learning : il compte l'action qu'il va vraiment faire ensuite, faux pas compris. Son nom : situation, action, récompense, situation, action.|rover
 Politique|i|La règle de conduite d'un agent : dans telle situation, faire telle action.|ia-14
 Exploration et exploitation|i|Tester du nouveau ou profiter de ce qui marche déjà : le dilemme de tout apprentissage.|ia-14
 Détournement de récompense|i|La machine maximise ce que tu as écrit, pas ce que tu voulais.|ia-14
@@ -114,5 +116,5 @@ Dérivée|p|La pente d'une courbe en un point. Elle dit de combien la sortie bou
 Écart type|p|Mesure de la dispersion autour de la moyenne.|q-math
 Méthode de Monte-Carlo|p|Calculer en tirant au hasard un très grand nombre de fois.|py-28
 Binaire|p|Écriture des nombres avec 0 et 1 seulement. 13 s'écrit 1101.|signal
-Nombre premier|p|Entier divisible seulement par 1 et par lui-même. Bon candidat pour un message que toute civilisation reconnaîtrait.|signal
+Nombre premier|p|Entier supérieur à 1, divisible seulement par 1 et par lui-même. Bon candidat pour un message que toute civilisation reconnaîtrait.|signal
 `.trim().split('\n').map(l => { const [t, d, x, u] = l.split('|'); return { t, d, x, u }; });
